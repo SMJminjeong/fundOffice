@@ -1,0 +1,22 @@
+### 로그인 (IntelliJ HTTP Client)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{"loginId": "oper", "password": "oper1234!"}
+
+> {% client.global.set("token", response.body.token); %}
+
+### FAILED 주문 목록
+GET http://localhost:8080/api/orders?status=FAILED
+Authorization: Bearer {{token}}
+
+### FAILED 재처리 (사유 필수 — audit_log 기록)
+POST http://localhost:8080/api/orders/5/reprocess
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"reason": "일시적 기준가 미적재로 실패 — 재처리"}
+
+### 기준가 수집 (Mock)
+POST http://localhost:8080/api/navs/load?baseDate=2026-07-30
+Authorization: Bearer {{token}}

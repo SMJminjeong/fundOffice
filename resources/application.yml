@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    # Neon 접속 문자열 — 실제 값은 환경변수로 (커밋 금지)
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/funddb}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    hikari:
+      connection-timeout: 30000   # Neon 콜드 스타트 대비
+      maximum-pool-size: 5
+  jpa:
+    hibernate:
+      ddl-auto: validate          # 스키마 원천은 Flyway — 엔티티 불일치를 기동 시 검출
+    open-in-view: false
+  flyway:
+    enabled: true
+
+jwt:
+  secret: ${JWT_SECRET:local-dev-only-secret-key-please-override-32bytes!}
+  expire-minutes: 60
+
+batch:
+  enabled: true                    # 로컬에서 스케줄러 끄고 싶으면 false
