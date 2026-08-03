@@ -1,7 +1,7 @@
 package com.portfolio.fundoffice.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import com.portfolio.fundoffice.domain.control.AuditLog;
 import com.portfolio.fundoffice.domain.operator.Operator;
 import com.portfolio.fundoffice.repository.AuditLogRepository;
@@ -31,6 +31,6 @@ public class AuditService {
     private String toJson(Object value) {
         if (value == null) return null;
         try { return objectMapper.writeValueAsString(value); }
-        catch (JsonProcessingException e) { return "\"" + value + "\""; }
+        catch (JacksonException e) { return "\"" + value + "\""; }
     }
 }

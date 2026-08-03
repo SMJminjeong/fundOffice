@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/fundOffice.iml" filepath="$PROJECT_DIR$/.idea/fundOffice.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/fund-office.main.iml" filepath="$PROJECT_DIR$/.idea/modules/fund-office.main.iml" />
     </modules>
   </component>
 </project>
